@@ -1,4 +1,4 @@
-\# PHP/SQL - Booklist
+\# PHP/SQL - Book Listing
 
 !\[Example book](images/example.jpg)
 

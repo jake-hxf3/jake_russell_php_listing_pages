@@ -1,38 +1,34 @@
-\# PHP/SQL - Book Listing
+# PHP/SQL - Book Listing
 
-!\[Example book](images/example.jpg)
+![Example book](images/example.jpg)
 
 
 
 This project is about creating a dynamic listing webpage using database for a book collection. It features the use of PHP statements and MySQL queries.
 
 
-
-
-
-\## Installation
+## Installation
 
 No installation required, simply download the zip file and extract.
 
-\## Usage
+## Usage
 
 Open index.html in your browser and decide if you like me or not.
 
 
 
-\## History
+## History
 
 TODO: Write history
 
 ß
 
-\## Credits
+## Credits
 
 Russell
 
-\## License
+## License
 
 MIT License
-
 
 

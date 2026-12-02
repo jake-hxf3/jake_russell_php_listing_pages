@@ -1,6 +1,6 @@
 \# PHP/SQL - Booklist
 
-!\[insert alt text](images/example.jpg)
+!\[Example book](images/example.jpg)
 
 This project is about creating a dynamic listing webpage using database for a book collection. It features the use of PHP statements and MySQL queries.
 

@@ -21,6 +21,15 @@
             </form>            
         </search>
 
+        <ul>
+            <h2 class="hidden">List of books</h2>
+            <li>
+                <img src="" alt="">
+                <span class="li-title"></span>
+                <span class="li-author"></span>
+            </li>
+        </ul>
+
     </main>
 
     <footer>

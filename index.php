@@ -1,3 +1,11 @@
+<?php
+require_once __DIR__ . '/includes/scripts/entities/books.php';
+
+// get the search from the URL
+$search         = $_GET['search'] ?? null;
+// get the book data which is the query result
+$bookData       = getBooks($search);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,11 +31,14 @@
 
         <ul>
             <h2 class="hidden">List of books</h2>
+        <!--Loop and do the fetching from the query result until all is loaded. We should get an associative array with string fields-->
+        <?php while ($book = mysqli_fetch_array($bookData, MYSQLI_ASSOC)): ?>
             <li>
                 <img src="" alt="">
-                <span class="li-title"></span>
-                <span class="li-author"></span>
+                <span class="li-title"><?php $book['title']; ?></span>
+                <span class="li-author"><?php $book['author']; ?></span>
             </li>
+        <?php endwhile; ?>        
         </ul>
 
     </main>

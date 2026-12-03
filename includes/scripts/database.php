@@ -31,20 +31,24 @@ function getConnection()
 }
 
 
-// utility function
-// prepare a statement with variables binded to the query
+// utility function used for any place we query from the database
 function query(string $query, array $bindings = []) {
+    // get the mySQLi object
     $connection     = getConnection();
+    // prepare a statement
+    // use statements instead of plain queries to prevent SQL injections
     $statement      = mysqli_prepare($connection, $query);
+    // perform the statement with variables binded to the query
     $success        = mysqli_stmt_execute($statement, $bindings);
+    // this returns the success status of the query
 
     if(!$success) {
-        //error_log('Unable to get the queried data', 1)
         return null;
     }
 
     $result = mysqli_stmt_get_result($statement);
     if(!$result) {
+        //error_log('Unable to get the queried data', 1)
         return null;
     }
 

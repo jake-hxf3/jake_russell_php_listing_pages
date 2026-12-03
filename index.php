@@ -19,9 +19,9 @@ $bookData       = getBooks($search);
     </header>
     <main>
         <search>
-            <form action="" method="GET">
+            <form action="index.php" method="GET">
                 <label for="search">Search:</label>
-                <input type="text" id="search" name="search" placeholder="Search a book by title" value="">
+                <input type="text" id="search" name="search" placeholder="Search a book by title" value="<?php echo $search; ?>">
                 <button id="search-btn" type="submit">
                     <span id="search-btn-txt" focusable="false">SEARCH</span>
                     <span id="search-btn-arrows" aria-hidden="true" focusable="false">&gt;&gt;</span>
@@ -36,7 +36,7 @@ $bookData       = getBooks($search);
             <li>
                 <img src="" alt="">
                 <span class="li-title"><?php echo $book['title']; ?></span>
-                <span class="li-author"><?php echo $book['author']; ?></span>
+                <span class="li-author">by <?php echo $book['author']; ?></span>
             </li>
         <?php endwhile; ?>        
         </ul>

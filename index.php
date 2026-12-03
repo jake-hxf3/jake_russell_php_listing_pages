@@ -35,8 +35,8 @@ $bookData       = getBooks($search);
         <?php while ($book = mysqli_fetch_array($bookData, MYSQLI_ASSOC)): ?>
             <li>
                 <img src="" alt="">
-                <span class="li-title"><?php $book['title']; ?></span>
-                <span class="li-author"><?php $book['author']; ?></span>
+                <span class="li-title"><?php echo $book['title']; ?></span>
+                <span class="li-author"><?php echo $book['author']; ?></span>
             </li>
         <?php endwhile; ?>        
         </ul>

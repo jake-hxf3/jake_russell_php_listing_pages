@@ -10,7 +10,9 @@ require_once __DIR__.'/../database.php';
 function getBooks(?string $search=null) {
     if ($search) {
         $search = htmlspecialchars($search);
-        return query('SELECT * FROM books WHERE title LIKE ?;', ['%'.$search.'%']);
+        $result = query('SELECT * FROM books WHERE title LIKE ? OR author LIKE ?;', ['%'.$search.'%', '%'.$search.'%']);
+
+        return $result;
     } 
     return query('SELECT * FROM books;');
 }

@@ -34,7 +34,7 @@ $bookData       = getBooks($search);
         <ul>
             <h2 class="hidden">List of books</h2>
         <!--Loop and do the fetching from the query result until all is loaded. We should get an associative array with string fields-->
-        <?php while ($book = mysqli_fetch_array($bookData, MYSQLI_ASSOC)): ?>
+        <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
             <li>
                 <a href="details.php?id=<?php echo $book['id']; ?>">
                     <img src="" alt="">

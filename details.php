@@ -2,6 +2,8 @@
 require_once __DIR__ . '/includes/scripts/entities/books.php';
 require_once __DIR__ . '/includes/scripts/helpers.php';
 
+// false case: the field in the URL is not ?id=
+// false case: the id is not an int
 $id     = array_key_exists('id', $_GET) ? intval($_GET['id']) : null;
 
 // false case: if the id is not provided (returns null)

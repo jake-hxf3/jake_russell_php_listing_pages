@@ -19,10 +19,11 @@ $bookData       = getBooks($search);
     </header>
     <main>
         <search>
+            <h2 class="hidden">Search a book by title or author</h2>
             <form action="index.php" method="GET">
                 <label for="search">Search:</label>
 <!--The method is GET, so that will set the search attribute to the URL and set the $search variable to the input value.-->
-                <input type="text" id="search" name="search" placeholder="Search a book by title or author" value="<?php echo $search; ?>">
+                <input type="text" id="search" name="search" placeholder="Book title/author" value="<?php echo $search; ?>">
                 <button id="search-btn" type="submit">
                     <span id="search-btn-txt" focusable="false">SEARCH</span>
                     <span id="search-btn-arrows" aria-hidden="true" focusable="false">&gt;&gt;</span>
@@ -35,7 +36,7 @@ $bookData       = getBooks($search);
         <!--Loop and do the fetching from the query result until all is loaded. We should get an associative array with string fields-->
         <?php while ($book = mysqli_fetch_array($bookData, MYSQLI_ASSOC)): ?>
             <li>
-                <a href="#">
+                <a href="details.php?id=<?php echo $book['id']; ?>">
                     <img src="" alt="">
                     <span class="li-title"><?php echo $book['title']; ?></span>
                     <span class="li-author">by <?php echo $book['author']; ?></span>

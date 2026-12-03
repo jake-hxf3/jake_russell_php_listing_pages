@@ -10,7 +10,7 @@ require_once __DIR__.'/../database.php';
 function getBooks(?string $search=null) {
     if ($search) {
         $search = htmlspecialchars($search);
-        $result = query('SELECT * FROM books WHERE title LIKE ? OR author LIKE ?;', ['%'.$search.'%', '%'.$search.'%']);
+        $result = query('SELECT * FROM books WHERE MATCH(title, author) AGAINST(?);', [$search]);
 
         return $result;
     } 
@@ -22,7 +22,7 @@ function getBooks(?string $search=null) {
 /*  get one book data resulting in an associative array
 *   // To be used in the book detail page
 *   @param int $id
-*   @return $mysqli_result|null
+*   @return $book|null
 */
 function getBookById(int $id) {
     // fail case: invalid (negative) id

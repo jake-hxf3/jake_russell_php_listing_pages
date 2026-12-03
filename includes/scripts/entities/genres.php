@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__.'/../database.php';
 
-/*  get genre data based on the book id
+/*  get the mySQLi object for genres based on the book id
 *   // To be used in the book detail page
 *   @param int $id
 *   @return $genres|null

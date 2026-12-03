@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/scripts/entities/books.php';
+require_once __DIR__ . '/includes/scripts/entities/genres.php';
 require_once __DIR__ . '/includes/scripts/helpers.php';
 
 // false case: the field in the URL is not ?id=
@@ -14,6 +15,9 @@ if (!$book) {
     throwEntityNotFoundError("Book");
     exit;
 }
+
+$genres  = getGenresByBookId($id);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -36,7 +40,17 @@ if (!$book) {
                     <span class="hidden">by</span>
                     <?php echo $book['author']; ?>
                 </p>
-                <p class="book-genre">Genres</p>
+                <ul class="book-genre">
+                    <h3>Genres</h3>
+                    <!--Print out each genre while looping and fetching from the mySQLi object.-->
+                    <!-- Print out Unknown if genre data doesn't exist-->
+                    <?php do {
+                        $genre = mysqli_fetch_assoc($genres);
+                    ?>
+                        <li><?php echo $genre['name'] ?? 'Unknown' ?></li>
+                    <?php } while ($genre); ?>  
+                </ul>
+                <h3 class="hidden">Short description</h3>
                 <p class="book-desc">Short Description</p>
                 <button>Add to My Shelf</button>
                 <button>See on Amazon</button>

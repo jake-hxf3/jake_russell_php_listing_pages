@@ -25,14 +25,17 @@ if (!$book) {
 </head>
 <body>
     <header>
-        <h1>Book Details</h1>
+        <h1><?php echo $book['title']; ?> - Book Details</h1>
     </header>
     <main>
         <div>
             <img src="" alt="Book Cover">
             <section>
-                <h2 class="book-title">Book Title</h2>
-                <p class="book-author">Author Name</p>
+                <h2 class="book-title"><?php echo $book['title']; ?></h2>
+                <p class="book-author">
+                    <span class="hidden">by</span>
+                    <?php echo $book['author']; ?>
+                </p>
                 <p class="book-genre">Genres</p>
                 <p class="book-desc">Short Description</p>
                 <button>Add to My Shelf</button>

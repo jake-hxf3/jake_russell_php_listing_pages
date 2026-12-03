@@ -14,5 +14,34 @@ function getBooks(?string $search=null) {
 
         return $result;
     } 
+    // if search is not provided or empty, simply return all books
     return query('SELECT * FROM books;');
+}
+
+
+/*  get one book data resulting in an associative array
+*   // To be used in the book detail page
+*   @param int $id
+*   @return $mysqli_result|null
+*/
+function getBookById(int $id) {
+    // fail case: invalid (negative) id
+    if ($id < 1) {
+        return null;
+    }
+
+    $queryResult = query('SELECT * FROM books WHERE id = ?;', [$id]);
+
+    // fail case: if the id is not found
+    if(!$queryResult) {
+        return null;
+    }
+
+    // fail case: if unable to fetch the book
+    $book = mysqli_fetch_assoc($queryResult);
+    if(!$book) {
+        return null;
+    }
+
+    return $book;
 }

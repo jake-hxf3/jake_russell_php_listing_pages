@@ -1,3 +1,18 @@
+<?php
+require_once __DIR__ . '/includes/scripts/entities/books.php';
+require_once __DIR__ . '/includes/scripts/helpers.php';
+
+$id     = array_key_exists('id', $_GET) ? intval($_GET['id']) : null;
+
+// false case: if the id is not provided (returns null)
+$book  = ($id !== null) ? getBookById($id) : null;
+
+// false case: if the book with the id is not found
+if (!$book) {
+    throwEntityNotFoundError("Book");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

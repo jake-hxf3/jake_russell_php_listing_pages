@@ -45,7 +45,7 @@ $gfetched = false;
                 <nav id="burger-menu" class="col-span-full m-col-start-2 m-col-end-12">
                     <h2 class="hidden">Main Navigation</h2>
                     <ul>
-                        <li><a href="#">Home</a></li>
+                        <li><a href="index.php">Home</a></li>
                         <li><a href="#">Explore</a></li>
                         <li><a href="#">Blog</a></li>
                         <li><a href="#">Authors</a></li>

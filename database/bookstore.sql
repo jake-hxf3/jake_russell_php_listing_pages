@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 03, 2026 at 09:28 PM
+-- Generation Time: Dec 04, 2026 at 06:55 AM
 -- Server version: 8.4.7
 -- PHP Version: 8.3.28
 
@@ -17,6 +17,9 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
+
+DROP DATABASE IF EXISTS `bookstore`;
+CREATE DATABASE `bookstore`;
 --
 -- Database: `bookstore`
 --
@@ -27,7 +30,6 @@ SET time_zone = "+00:00";
 -- Table structure for table `books`
 --
 
-DROP TABLE IF EXISTS `books`;
 CREATE TABLE IF NOT EXISTS `books` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `title` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
@@ -47,6 +49,7 @@ INSERT INTO `books` (`id`, `title`, `author`, `desc`, `synopsis`) VALUES
 (3, 'The Decay of the Angel', 'Yukio Mishima', '', ''),
 (4, 'Web of the City', 'Harlan Ellison', '', ''),
 (5, 'Dangerous Visions', 'Harlan Ellison', '', ''),
+(6, 'Revenge of the Sith', 'Matthew Stover', '', ''),
 (7, 'Watership Down', 'Richard Adams', '', ''),
 (8, 'The Wolves of Paris', 'Daniel P. Mannix', '', ''),
 (9, 'The Chrysalids', 'John Wyndham', '', ''),
@@ -58,7 +61,6 @@ INSERT INTO `books` (`id`, `title`, `author`, `desc`, `synopsis`) VALUES
 -- Table structure for table `books_genres`
 --
 
-DROP TABLE IF EXISTS `books_genres`;
 CREATE TABLE IF NOT EXISTS `books_genres` (
   `book_id` int UNSIGNED NOT NULL,
   `genre_id` int UNSIGNED NOT NULL,
@@ -91,7 +93,6 @@ INSERT INTO `books_genres` (`book_id`, `genre_id`) VALUES
 -- Table structure for table `genres`
 --
 
-DROP TABLE IF EXISTS `genres`;
 CREATE TABLE IF NOT EXISTS `genres` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
@@ -117,15 +118,70 @@ INSERT INTO `genres` (`id`, `name`) VALUES
 -- Table structure for table `images`
 --
 
-DROP TABLE IF EXISTS `images`;
 CREATE TABLE IF NOT EXISTS `images` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `book_id` int UNSIGNED DEFAULT NULL,
-  `image_url` varchar(2083) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+
+-- The source column of the can be either a file name within the images folder or the actual web URL  
+  `source` varchar(2083) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `resolution` int NOT NULL,
   PRIMARY KEY (`id`),
   KEY `book_id` (`book_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=111 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `images`
+--
+
+INSERT INTO `images` (`id`, `book_id`, `source`, `resolution`) VALUES
+(59, 1, '1.jpg', 838),
+(60, 10, '10.jpg', 627),
+(61, 10, '10_cscale,w_300.jpg', 300),
+(62, 10, '10_cscale,w_440.jpg', 440),
+(63, 10, '10_cscale,w_539.jpg', 539),
+(64, 10, '10_cscale,w_627.jpg', 627),
+(65, 1, '1_cscale,w_300.jpg', 300),
+(66, 1, '1_cscale,w_453.jpg', 453),
+(67, 1, '1_cscale,w_590.jpg', 590),
+(68, 1, '1_cscale,w_838.jpg', 838),
+(69, 2, '2.jpg', 1000),
+(70, 2, '2_cscale,w_1000.jpg', 1000),
+(71, 2, '2_cscale,w_300.jpg', 300),
+(72, 2, '2_cscale,w_515.jpg', 515),
+(73, 2, '2_cscale,w_698.jpg', 698),
+(74, 2, '2_cscale,w_849.jpg', 849),
+(75, 3, '3.jpg', 973),
+(76, 3, '3_cscale,w_300.jpg', 300),
+(77, 3, '3_cscale,w_531.jpg', 531),
+(78, 3, '3_cscale,w_698.jpg', 698),
+(79, 3, '3_cscale,w_836.jpg', 836),
+(80, 3, '3_cscale,w_973.jpg', 973),
+(81, 4, '4.jpg', 313),
+(82, 5, '5.jpg', 999),
+(83, 5, '5_cscale,w_300.jpg', 300),
+(84, 5, '5_cscale,w_485.jpg', 485),
+(85, 5, '5_cscale,w_635.jpg', 635),
+(86, 5, '5_cscale,w_789.jpg', 789),
+(87, 5, '5_cscale,w_999.jpg', 999),
+(89, 7, '7.jpg', 984),
+(90, 7, '7_cscale,w_300.jpg', 300),
+(91, 7, '7_cscale,w_498.jpg', 498),
+(92, 7, '7_cscale,w_678.jpg', 678),
+(93, 7, '7_cscale,w_831.jpg', 831),
+(94, 7, '7_cscale,w_984.jpg', 984),
+(95, 8, '8.jpg', 984),
+(96, 8, '8_cscale,w_300.jpg', 300),
+(97, 8, '8_cscale,w_475.jpg', 475),
+(98, 8, '8_cscale,w_623.jpg', 623),
+(99, 8, '8_cscale,w_769.jpg', 769),
+(100, 8, '8_cscale,w_984.jpg', 984),
+(101, 9, '9.jpg', 938),
+(102, 9, '9_cscale,w_300.jpg', 300),
+(103, 9, '9_cscale,w_508.jpg', 508),
+(104, 9, '9_cscale,w_609.jpg', 609),
+(105, 9, '9_cscale,w_694.jpg', 694),
+(106, 9, '9_cscale,w_938.jpg', 938),
+(110, 6, '6.jpg', 310);
 
 --
 -- Indexes for dumped tables

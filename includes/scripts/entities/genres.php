@@ -17,9 +17,9 @@ function books_getGenreData(int $id) {
     // join the relational books_genres table with the genres table
     // the join consists of the ids from both table and the name of the genres
     // filter the rows where the book_id matches the book id variable
-    $query = "SELECT genres.name FROM genres
-            INNER JOIN books_genres ON genres.id = books_genres.genre_id
-            WHERE books_genres.book_id = ?";
+    $query = "SELECT `genres`.`name` FROM `genres`
+            INNER JOIN `books_genres` ON `genres`.`id` = `books_genres`.`genre_id`
+            WHERE `books_genres`.`book_id` = ?";
 
     $queryResult = query($query, [$id]);
 

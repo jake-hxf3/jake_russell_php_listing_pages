@@ -12,7 +12,7 @@ function books_getData(?string $search=null) {
         $search = htmlspecialchars($search);
         // use a full text search
         // filter rows with instances of that string in title and author columns
-        $result = query('SELECT * FROM books WHERE MATCH(books.title, books.author) AGAINST(?);', [$search]);
+        $result = query('SELECT * FROM `books` WHERE MATCH(`title`, `author`) AGAINST(?);', [$search]);
 
         return $result;
     } 
@@ -32,7 +32,7 @@ function books_loadId(int $id) {
         return null;
     }
 
-    $queryResult = query('SELECT * FROM books WHERE books.id = ?;', [$id]);
+    $queryResult = query('SELECT * FROM `books` WHERE `id` = ?;', [$id]);
 
     // fail case: if the id is not found
     if(!$queryResult) {

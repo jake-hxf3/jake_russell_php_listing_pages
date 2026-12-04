@@ -14,8 +14,16 @@ function bookCover_stdLink(string $string) {
         return $string;
     }
 
-    // if it's not, it's implied it's a file name
-    $string = 'images/'.$string;
+    // if it's a path, check if the file exists
+    if (file_exists($string)) {
+        return $string;
+    }
+
+    // if it's not, it's implied it's a file in the images folder
+
+    if(!str_starts_with($string, 'images/')) {
+        $string = 'images/'.$string;
+    }
     return $string;
 }
 
@@ -61,5 +69,7 @@ function bookCover_getMaxRes(int $id) {
         }
     }
 
-    return bookCover_stdLink($max);
+    $max_url = bookCover_stdLink($max ?? '');
+
+    return $max_url;
 }

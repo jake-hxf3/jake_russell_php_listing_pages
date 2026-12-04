@@ -23,7 +23,7 @@ $bfetched       = false;
     <header>
         <h1>MORTIS Shelf</h1>
         <div id="main-header" class="grid-con">
-            <div id="main-logo">
+            <div class="main-logo">
                 <img src="images/PLUTEUS.svg" alt="PLUTEUS main logo">
             </div>
             <button id="burger" aria-label="toggle mobile menu" aria-controls="burger-menu" class=" col-start-4 col-end-5">≡</button>
@@ -87,8 +87,25 @@ $bfetched       = false;
 
     <footer>
         <h2 class="hidden">Main Footer</h2>
+            <div class="main-logo">
+                <img src="images/PLUTEUS.svg" alt="PLUTEUS main logo">
+            </div>
+            <p>© Copyright 2026 Pluteus, Inc.</p>
+        
+        <nav id="footer-menu">
+            <h2 class="hidden">Footer navigation</h2>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Explore</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Authors</a></li>
+            </ul>           
+        </nav>
 
-        <p>© Copyright 2026 Pluteus, Inc.</p>
+        <section>
+            <h2 class="hidden">See us on Social Media</h2>
+            
+        </section>
     </footer>
 </body>
 </html>

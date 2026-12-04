@@ -17,7 +17,8 @@ if (!$book) {
 }
 
 $genres  = getGenresByBookId($id);
-
+// if the any of genres is fetched
+$gfetched = false;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -43,12 +44,16 @@ $genres  = getGenresByBookId($id);
                 <ul class="book-genre">
                     <h3>Genres</h3>
                     <!--Print out each genre while looping and fetching from the mySQLi object.-->
-                    <!-- Print out Unknown if genre data doesn't exist-->
-                    <?php do {
-                        $genre = mysqli_fetch_assoc($genres);
-                    ?>
-                        <li><?php echo $genre['name'] ?? 'Unknown' ?></li>
-                    <?php } while ($genre); ?>  
+                    <?php while ($genre = mysqli_fetch_assoc($genres)):?>
+                        <li><?php echo $genre['name']; ?></li>
+                    <?php 
+                        $gfetched = true;
+                        endwhile;
+                    ?>  
+                    <!-- If none is fetched (the variable is unset) then show the following -->
+                    <?php if(!$gfetched):?>
+                        <li>Unknown</li>
+                    <?php endif ?>
                 </ul>
                 <h3 class="hidden">Short description</h3>
                 <p class="book-desc">Short Description</p>

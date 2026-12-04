@@ -5,6 +5,8 @@ require_once __DIR__ . '/includes/scripts/entities/books.php';
 $search         = $_GET['search'] ?? null;
 // get the book data which is the query result
 $bookData       = getBooks($search);
+// if any of the book data is fetched
+$bfetched       = false;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -31,19 +33,30 @@ $bookData       = getBooks($search);
             </form>            
         </search>
 
-        <ul>
+        <section>
             <h2 class="hidden">List of books</h2>
-        <!--Loop and do the fetching from the query result until all is loaded. We should get an associative array with string fields-->
-        <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
-            <li>
-                <a href="details.php?id=<?php echo $book['id']; ?>">
-                    <img src="" alt="">
-                    <span class="li-title"><?php echo $book['title']; ?></span>
-                    <span class="li-author">by <?php echo $book['author']; ?></span>
-                </a>
-            </li>
-        <?php endwhile; ?>        
-        </ul>
+
+            <ul>        <!--Loop and do the fetching from the query result until all is loaded. We should get an associative array with string fields-->
+            <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
+                <li>
+                    <a href="details.php?id=<?php echo $book['id']; ?>">
+                        <img src="" alt="">
+                        <span class="li-title"><?php echo $book['title']; ?></span>
+                        <span class="li-author">by <?php echo $book['author']; ?></span>
+                    </a>
+                </li>
+            <?php
+                $bfetched = true;
+                endwhile; 
+            ?>        
+            </ul>
+
+            <!-- If no book is fetched, show the following -->
+            <?php if(!$bfetched):?>
+                <p>Sorry, there's currently no book in our database</p>
+            <?php endif ?>
+            
+        </section>
 
     </main>
 

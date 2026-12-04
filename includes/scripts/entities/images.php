@@ -73,3 +73,61 @@ function bookCover_getMaxRes(int $id) {
 
     return $max_url;
 }
+
+/* by default the images have this naming convention:
+*   bookId_cscale,w_resolution.jpg
+*  the following function collects the image files in the images folder, extract data from the file names and add into the database
+*  however it will also delete the existing images
+*/
+function bookCover_uploadEntireFolder() {
+    query("DELETE FROM `images`", []);
+
+    foreach (glob("images/*.{jpg,png,gif,webp}", GLOB_BRACE) as $path) {
+        $file = basename($path);
+        $filename = pathinfo($path, PATHINFO_FILENAME);
+        //$info = preg_split("/_cscale,w_/",$filename);
+
+        // upload to $book_id = 1 by default
+        $book_id = (int)$filename ?: 1;
+        $res = (int)(getimagesize($path)[0] ?? 0);
+
+        $query = "INSERT INTO `images`(`book_id`, `source`, `resolution`) VALUES (?, ?, ?)";
+        $bindings = [$book_id, $file, $res];
+
+        query($query, $bindings);
+    }
+}
+
+
+/*  upload a book cover to the database
+*   @param int $book_id
+*   @param string $filename
+*/
+function bookCover_upload(int $book_id, string $filename) {
+    if($book_id < 0 || !$filename) {
+        return;
+    }
+
+    $file = $filename;
+
+    if(!filter_var($filename, FILTER_VALIDATE_URL)) {
+        // look in the images folder if the url isn't correct
+        
+        $dir = dirname(__DIR__, 3).'/images'.'/';
+        $file = $dir.$filename;
+        
+        if(!is_file($file)) {
+            return;
+        }
+    }
+
+    $res = (int)(getimagesize($file)[0] ?? 0);
+    var_dump($res);
+
+    query("DELETE FROM `images` WHERE `images`.`source` = ?",[$filename]);
+
+    $query = "INSERT INTO `images`(`book_id`, `source`, `resolution`) VALUES (?, ?, ?)";
+    $bindings = [$book_id, $filename, $res];
+
+    query($query, $bindings);
+}

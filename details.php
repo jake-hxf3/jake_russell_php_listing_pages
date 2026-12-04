@@ -30,12 +30,13 @@ $gfetched = false;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!--To be replaced -->
-    <title>Book Detail</title>
+    <link href="css/grid.css" rel="stylesheet">
+    <link href="css/main.css" rel="stylesheet">
+    <title>PLUTEUS | <?php echo $book['title']; ?> by <?php echo $book['author']; ?></title>
 </head>
 <body>
     <header>
-        <h1><?php echo $book['title']; ?> - Book Details</h1>
+        <h1>Book Details</h1>
     </header>
     <main>
         <div>

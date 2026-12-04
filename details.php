@@ -82,8 +82,8 @@ $gfetched = false;
                 </ul>
                 <h3 class="hidden">Short description</h3>
                 <p class="book-desc"><?php echo $book['desc']?></p>
-                <button class="btn-blue">Add to My Shelf</button>
-                <button class="btn-orange">See on Amazon</button>
+                <button class="btn-blue btn-action">Add to My Shelf</button>
+                <button class="btn-orange btn-action">See on Amazon</button>
             </section>            
         </div>
 

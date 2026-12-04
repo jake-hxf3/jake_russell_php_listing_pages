@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/scripts/entities/books.php';
+require_once __DIR__ . '/includes/scripts/entities/images.php';
 
 // get the search from the URL
 $search         = $_GET['search'] ?? null;
@@ -36,7 +37,8 @@ $bfetched       = false;
         <section>
             <h2 class="hidden">List of books</h2>
 
-            <ul>        <!--Loop and do the fetching from the query result until all is loaded. We should get an associative array with string fields-->
+            <ul>        
+            <!--Loop and do the fetching from the query result until all is loaded. We should get an associative array with string fields-->
             <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
                 <li>
                     <a href="details.php?id=<?php echo $book['id']; ?>">
@@ -55,7 +57,7 @@ $bfetched       = false;
             <?php if(!$bfetched):?>
                 <p>Sorry, there's currently no book in our database</p>
             <?php endif ?>
-            
+
         </section>
 
     </main>

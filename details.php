@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/scripts/entities/books.php';
+require_once __DIR__ . '/includes/scripts/entities/images.php';
 require_once __DIR__ . '/includes/scripts/entities/genres.php';
 require_once __DIR__ . '/includes/scripts/helpers.php';
 

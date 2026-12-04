@@ -63,4 +63,3 @@ function bookCover_getMaxRes(int $id) {
 
     return bookCover_stdLink($max);
 }
-

@@ -56,10 +56,10 @@ $bfetched       = false;
         <section>
             <h2 class="hidden">List of books</h2>
 
-            <ul id="booklist">        
+            <ul id="booklist" class="grid-con">        
             <!--Loop and do the fetching from the query result until all is loaded. We should get an associative array with string fields-->
             <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
-                <li>
+                <li class="col-span-full m-col-span-3">
                     <a href="details.php?id=<?php echo $book['id']; ?>">
                         <img src="<?php echo bookCover_getMaxRes($book['id']); ?>" alt="Book Cover Thumbnail">
                         <span class="li-title"><?php echo $book['title']; ?></span>

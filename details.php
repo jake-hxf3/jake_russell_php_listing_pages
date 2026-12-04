@@ -17,8 +17,7 @@ if (!$book) {
     exit;
 }
 
-$images = bookCover_getMaxRes($id);
-var_dump($images);
+$cover_url = bookCover_getMaxRes($id);
 
 $genres  = getGenresByBookId($id);
 // if the any of genres is fetched
@@ -38,7 +37,7 @@ $gfetched = false;
     </header>
     <main>
         <div>
-            <img src="" alt="Book Cover">
+            <img src="<?php echo $cover_url ?>" alt="Book Cover">
             <section>
                 <h2 class="book-title"><?php echo $book['title']; ?></h2>
                 <p class="book-author">
@@ -68,7 +67,7 @@ $gfetched = false;
 
         <section>
             <h2>About</h2>
-            <a href="index.html">Back to List</a>
+            <a href="index.php">Back to List</a>
             <p class="book-synop"></p>
         </section>
 

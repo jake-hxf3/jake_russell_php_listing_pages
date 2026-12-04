@@ -105,7 +105,7 @@ function bookCover_upload(int $book_id, string $filename) {
     $query = "INSERT INTO `images`(`book_id`, `source`, `resolution`) VALUES (?, ?, ?)";
     $bindings = [$book_id, $filename, $res];
 
-    query($query, $bindings);
+    return (bool)query($query, $bindings);
 }
 
 
@@ -118,7 +118,7 @@ function bookCover_upload(int $book_id, string $filename) {
 */
 function bookCover_uploadAllByBookId(int $book_id, bool $replace = false) {
     if($book_id < 0) {
-        return;
+        return false;
     }
 
     if($replace) {
@@ -146,7 +146,7 @@ function bookCover_uploadAllByBookId(int $book_id, bool $replace = false) {
 */
 function bookCover_uploadEntireFolder() {
     query("DELETE FROM `images`", []);
-
+    
     foreach (glob("images/*.{jpg,png,gif,webp}", GLOB_BRACE) as $path) {
         $file = basename($path);
         $filename = pathinfo($path, PATHINFO_FILENAME);

@@ -1,3 +1,14 @@
+<?php
+require_once __DIR__ . '/includes/scripts/entities/books.php';
+require_once __DIR__ . '/includes/scripts/entities/images.php';
+
+// get the search from the URL
+$search         = $_GET['search'] ?? null;
+// get the book data which is the query result
+$bookData       = books_getData($search);
+// if any of the book data is fetched
+$bfetched       = false;
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,9 +22,11 @@
     </header>
     <main>
         <search>
-            <form action="" method="GET">
+            <h2 class="hidden">Search a book by title or author</h2>
+            <form action="index.php" method="GET">
                 <label for="search">Search:</label>
-                <input type="text" id="search" name="search" placeholder="Search a book by title" value="">
+<!--The method is GET, so that will set the search attribute to the URL and set the $search variable to the input value.-->
+                <input type="text" id="search" name="search" placeholder="Book title/author" value="<?php echo $search; ?>">
                 <button id="search-btn" type="submit">
                     <span id="search-btn-txt" focusable="false">SEARCH</span>
                     <span id="search-btn-arrows" aria-hidden="true" focusable="false">&gt;&gt;</span>
@@ -21,14 +34,31 @@
             </form>            
         </search>
 
-        <ul>
+        <section>
             <h2 class="hidden">List of books</h2>
-            <li>
-                <img src="" alt="">
-                <span class="li-title"></span>
-                <span class="li-author"></span>
-            </li>
-        </ul>
+
+            <ul>        
+            <!--Loop and do the fetching from the query result until all is loaded. We should get an associative array with string fields-->
+            <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
+                <li>
+                    <a href="details.php?id=<?php echo $book['id']; ?>">
+                        <img src="<?php echo bookCover_getMaxRes($book['id']); ?>" alt="Book Cover Thumbnail">
+                        <span class="li-title"><?php echo $book['title']; ?></span>
+                        <span class="li-author">by <?php echo $book['author']; ?></span>
+                    </a>
+                </li>
+            <?php
+                $bfetched = true;
+                endwhile; 
+            ?>        
+            </ul>
+
+            <!-- If no book is fetched, show the following -->
+            <?php if(!$bfetched):?>
+                <p>Sorry, there's currently no book in our database</p>
+            <?php endif ?>
+
+        </section>
 
     </main>
 

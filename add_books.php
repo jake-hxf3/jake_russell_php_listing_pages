@@ -6,10 +6,10 @@ session_start();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Cover Images</title>
+    <title>Add Books</title>
 </head>
 <body>
-    <h1>Upload cover image files</h1>
+    <h1>Add books</h1>
     <form action="includes/scripts/process_add_books.php" action="POST">
         <label for="upload">Choose a profile picture:</label>
         <input type="file" id="upload" name="upload[]" multiple accept="image/png, image/jpeg" />

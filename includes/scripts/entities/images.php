@@ -28,3 +28,23 @@ function bookCover_getData(int $id) {
 *   @return $max|null
 */
 
+function bookCover_getMaxRes(int $id) {
+    $data = bookCover_getData($id);
+    if(!$data) {
+        return null;
+    }
+
+    $maxRes = 0;
+    $max = null;
+
+    while($images = mysqli_fetch_assoc($data)) {
+        $res = $images['resolution'] ?? 0;
+        
+        if($maxRes < $res) {
+            $maxRes = $res;
+            $max = $images['url'] ?? null;
+        }
+    }
+
+    return $max;
+}

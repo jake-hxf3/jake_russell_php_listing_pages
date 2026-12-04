@@ -17,6 +17,8 @@ if (!$book) {
     exit;
 }
 
+$images = bookCover_getMaxRes($id);
+var_dump($images);
 
 $genres  = getGenresByBookId($id);
 // if the any of genres is fetched

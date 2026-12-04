@@ -81,7 +81,7 @@ $gfetched = false;
                     <?php endif ?>
                 </ul>
                 <h3 class="hidden">Short description</h3>
-                <p class="book-desc">Short Description</p>
+                <p class="book-desc"><?php echo $book['desc']?></p>
                 <button>Add to My Shelf</button>
                 <button>See on Amazon</button>
             </section>            
@@ -90,7 +90,7 @@ $gfetched = false;
         <section>
             <h2>About</h2>
             <a href="index.php">Back to List</a>
-            <p class="book-synop"></p>
+            <p class="book-synop"><?php echo $book['synopsis']?></p>
         </section>
 
     </main>

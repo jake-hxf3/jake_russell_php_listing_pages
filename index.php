@@ -26,7 +26,7 @@ $bfetched       = false;
             <img src="images/PLUTEUS.svg" alt="PLUTEUS main logo">
         </div>
         <button id="burger" aria-label="toggle mobile menu" aria-controls="burger-menu" class=" col-start-4 col-end-5">≡</button>
-            <nav id="burger-menu" class="col-span-full m-col-start-4 m-col-end-13">
+            <nav id="burger-menu" class="col-span-full m-col-start-2 m-col-end-12">
                 <h2 class="hidden">Main Navigation</h2>
                 <ul>
                     <li><a href="#">Home</a></li>
@@ -35,6 +35,9 @@ $bfetched       = false;
                     <li><a href="#">Authors</a></li>
                 </ul>                
             </nav>
+        <div id="login" class="col-start-12 col-end-13">
+            <a href="#">LOGIN</a>
+        </div>
     </header>
     <main>
         <search>

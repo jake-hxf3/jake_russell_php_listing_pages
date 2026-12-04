@@ -8,7 +8,7 @@ require_once __DIR__.'/../database.php';
 *   @param int $id
 *   @return $queryResult|null
 */
-function getGenresByBookId(int $id) {
+function books_getGenreData(int $id) {
     // fail case: invalid (negative) id
     if ($id < 1) {
         return null;

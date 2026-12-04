@@ -7,7 +7,7 @@ require_once __DIR__.'/../database.php';
 /*  @param string|null $search (optional, passed when searched)
 *   @return $mysqli_result
 */
-function getBooks(?string $search=null) {
+function books_getData(?string $search=null) {
     if ($search) {
         $search = htmlspecialchars($search);
         // use a full text search
@@ -26,7 +26,7 @@ function getBooks(?string $search=null) {
 *   @param int $id
 *   @return $book|null
 */
-function getBookById(int $id) {
+function books_loadId(int $id) {
     // fail case: invalid (negative) id
     if ($id < 1) {
         return null;

@@ -9,7 +9,7 @@ require_once __DIR__ . '/includes/scripts/helpers.php';
 $id     = array_key_exists('id', $_GET) ? intval($_GET['id']) : null;
 
 // false case: if the id is not provided (returns null)
-$book  = ($id !== null) ? getBookById($id) : null;
+$book  = ($id !== null) ? books_loadId($id) : null;
 
 // false case: if the book with the id is not found
 if (!$book) {
@@ -19,7 +19,7 @@ if (!$book) {
 
 $cover_url = bookCover_getMaxRes($id);
 
-$genres  = getGenresByBookId($id);
+$genres  = books_getGenreData($id);
 // if the any of genres is fetched
 $gfetched = false;
 ?>

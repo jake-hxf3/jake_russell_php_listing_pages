@@ -5,7 +5,7 @@ require_once __DIR__ . '/includes/scripts/entities/images.php';
 // get the search from the URL
 $search         = $_GET['search'] ?? null;
 // get the book data which is the query result
-$bookData       = getBooks($search);
+$bookData       = books_getData($search);
 // if any of the book data is fetched
 $bfetched       = false;
 ?>

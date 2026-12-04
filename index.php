@@ -66,7 +66,8 @@ $bfetched       = false;
                     <a href="details.php?id=<?php echo $book['id']; ?>">
                         <img class="book-cover" src="<?php echo bookCover_getMaxRes($book['id']); ?>" alt="Book Cover Thumbnail">
                         <span class="li-title"><?php echo $book['title']; ?></span>
-                        <span class="li-author">by <?php echo $book['author']; ?></span>
+                        <span class="hidden">by</span>
+                        <span class="li-author"><?php echo $book['author']; ?></span>
                     </a>
                 </li>
             <?php

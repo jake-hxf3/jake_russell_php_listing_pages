@@ -150,12 +150,12 @@ INSERT INTO `images` (`id`, `book_id`, `source`, `resolution`) VALUES
 (72, 2, '2_cscale,w_515.jpg', 515),
 (73, 2, '2_cscale,w_698.jpg', 698),
 (74, 2, '2_cscale,w_849.jpg', 849),
-(75, 3, '3.jpg', 973),
-(76, 3, '3_cscale,w_300.jpg', 300),
-(77, 3, '3_cscale,w_531.jpg', 531),
-(78, 3, '3_cscale,w_698.jpg', 698),
-(79, 3, '3_cscale,w_836.jpg', 836),
-(80, 3, '3_cscale,w_973.jpg', 973),
+(118, 3, '3.jpg', 1051),
+(119, 3, '3_cscale,w_1051.jpg', 1051),
+(120, 3, '3_cscale,w_300.jpg', 300),
+(121, 3, '3_cscale,w_519.jpg', 519),
+(122, 3, '3_cscale,w_700.jpg', 700),
+(123, 3, '3_cscale,w_871.jpg', 871),
 (81, 4, '4.jpg', 313),
 (82, 5, '5.jpg', 999),
 (83, 5, '5_cscale,w_300.jpg', 300),
@@ -181,7 +181,7 @@ INSERT INTO `images` (`id`, `book_id`, `source`, `resolution`) VALUES
 (104, 9, '9_cscale,w_609.jpg', 609),
 (105, 9, '9_cscale,w_694.jpg', 694),
 (106, 9, '9_cscale,w_938.jpg', 938),
-(110, 6, '6.jpg', 310);
+(126, 6, '6.jpg', 310);
 
 --
 -- Indexes for dumped tables

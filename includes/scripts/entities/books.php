@@ -74,7 +74,7 @@ function books_update(int $id, string $title='', string $author='', string $desc
 
     $bindings = [$title, $author, $desc, $synop, $id];
 
-    $queryResult = query('UPDATE `books` SET `title` = ?, `author` = ?, `desc` = ?, `synop` = ? WHERE `id` = ?;', $bindings);
+    $queryResult = query('UPDATE `books` SET `title` = ?, `author` = ?, `desc` = ?, `synopsis` = ? WHERE `id` = ?;', $bindings);
 
     return (bool) $queryResult;
 }

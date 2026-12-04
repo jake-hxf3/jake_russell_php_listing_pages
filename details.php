@@ -58,9 +58,9 @@ $gfetched = false;
 
     </header>
     <main>
-        <div>
-            <img src="<?php echo $cover_url ?>" alt="Book Cover">
-            <section>
+        <div id="book-intro" class="grid-con">
+            <img src="<?php echo $cover_url ?>" alt="Book Cover" class="col-span-full m-col-span-5">
+            <section id="book-intro-text" class="col-span-full m-col-span-7">
                 <h2 class="book-title"><?php echo $book['title']; ?></h2>
                 <p class="book-author">
                     <span class="hidden">by</span>

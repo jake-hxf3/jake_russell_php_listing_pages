@@ -1,0 +1,75 @@
+@use "../abstracts/" as A;
+
+:root {
+    font-size: max(calc(4px + 1.25vw), 16px);
+}
+
+body {
+    font-family: 'Avenir', Helvetica, sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    background-color: black;
+    color: white;
+}
+
+%heading {
+    font-family: A.$title-font;
+    font-weight: 700;
+}
+
+p, %paragraph {
+    font-family: A.$main-font;
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+h1 {
+    @extend %heading;
+    font-size: 3rem;
+}
+
+h2 {
+    @extend h1;
+    font-weight: 400;
+}
+
+h3 {
+    @extend h2;
+    font-size: 1.5rem;
+}
+
+a {
+    transition: 0.25s linear all; 
+    
+    &.link-reset {
+        @extend %reset-links;
+    }
+
+    &:hover {
+      filter: brightness(60%);
+    }
+}
+
+.book-title {
+    @extend %heading;
+    font-weight: 800;
+    line-height: 0.85em;
+}
+
+.book-author {
+    @extend %heading;
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.book-desc {
+    @extend %heading;
+    font-weight: 400;
+}
+
+
+.li-title {
+    @extend .book-title;
+    font-size: 1.67rem;
+}

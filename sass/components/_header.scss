@@ -1,0 +1,52 @@
+@use '../abstracts' as A;
+
+header {
+    @include A.flex-column;
+
+    h1 {
+        order: 1;
+    }
+}
+
+#main-header{
+    background-color: darkolivegreen;
+    color: #fff;
+    padding: 30px 50px; 
+    margin-bottom: 100px;
+
+    .main-logo {
+        height: 3rem;
+    }
+}
+
+nav {
+    ul {
+        @extend %nav-list;
+    }
+
+    ul li {
+        margin-right: 20px;
+    }
+
+    ul li:last-child {
+        margin-right: 0px;
+    }
+
+    ul li a {
+        @extend %reset-links;
+    }    
+}
+
+#login {
+    font-weight: 700;
+}
+
+@media screen and (min-width: 768px) {
+    #burger {
+        display: none;
+    }
+
+    #burger-menu {
+        align-self: end;
+    }
+}

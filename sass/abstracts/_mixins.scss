@@ -1,0 +1,80 @@
+//Mixins
+
+@use 'sass:color';
+
+@mixin rotated($radius) {
+      -webkit-transform: rotate($radius);
+      -ms-transform: rotate($radius);
+       transform: rotate($radius);
+ }
+ 
+
+@mixin square($width) {
+    aspect-ratio: 1/1 !important;
+    width: $width;
+    height: $width;
+}
+
+//flex box mixins
+
+@mixin flex-column {
+      display: flex;
+      flex-direction: column;
+}
+    
+@mixin flex-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+}
+    
+@mixin flex-center-column {
+      @include flex-center;
+      flex-direction: column;
+}
+    
+@mixin flex-center-vert {
+      display: flex;
+      align-items: center;
+}
+    
+@mixin flex-center-horiz {
+      display: flex;
+      justify-content: center;
+}
+
+// temporal visibility
+
+
+//fonts
+
+@mixin fontFace($font-family, $file-path, $weight, $style) {
+      @font-face {
+          font: {
+              family: $font-family;
+              weight: $weight;
+              style: $style;
+          }
+          //Modern Browsers
+          src: url('#{$file-path}.woff') format('woff'),
+          url('#{$file-path}.woff2') format('woff2')
+      }
+  }
+
+// extends
+%reset-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+%nav-list {
+  @extend %reset-list;
+
+  @include flex-center-vert;
+}
+
+%reset-links {
+    color: inherit;
+    text-decoration: none;    
+}

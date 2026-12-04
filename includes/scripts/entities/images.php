@@ -43,7 +43,6 @@ function bookCover_getData(int $id) {
 *   @param int $id
 *   @return $max|null
 */
-
 function bookCover_getMaxRes(int $id) {
     $data = bookCover_getData($id);
     if(!$data) {
@@ -64,3 +63,4 @@ function bookCover_getMaxRes(int $id) {
 
     return bookCover_stdLink($max);
 }
+

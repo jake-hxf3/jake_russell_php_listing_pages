@@ -64,7 +64,7 @@ $bfetched       = false;
             <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
                 <li class="col-span-2 m-col-span-3">
                     <a href="details.php?id=<?php echo $book['id']; ?>">
-                        <img src="<?php echo bookCover_getMaxRes($book['id']); ?>" alt="Book Cover Thumbnail">
+                        <img class="book-cover" src="<?php echo bookCover_getMaxRes($book['id']); ?>" alt="Book Cover Thumbnail">
                         <span class="li-title"><?php echo $book['title']; ?></span>
                         <span class="li-author">by <?php echo $book['author']; ?></span>
                     </a>

@@ -3,6 +3,22 @@ declare(strict_types=1);
 
 require_once __DIR__.'/../database.php';
 
+/*  validate and standardize book cover url
+*   //in the database the URL column is given as either a file name (implied within the images folder) or an actual web url
+*   @param int $id
+*   @return $max|null
+*/
+function bookCover_stdLink(string $string) {
+    // if it's a web URL return immediately
+    if (filter_var($string, FILTER_VALIDATE_URL)) {
+        return $string;
+    }
+
+    // if it's not, it's implied it's a file name
+    $string = 'images/'.$string;
+    return $string;
+}
+
 /*  get the mySQLi object for images based on the book id
 *   @param int $id
 *   @return $queryResult|null
@@ -42,9 +58,9 @@ function bookCover_getMaxRes(int $id) {
         
         if($maxRes < $res) {
             $maxRes = $res;
-            $max = $images['url'] ?? null;
+            $max = $images['source'] ?? null;
         }
     }
 
-    return $max;
+    return bookCover_stdLink($max);
 }

@@ -47,3 +47,34 @@ function books_loadId(int $id) {
 
     return $book;
 }
+
+
+/*  add one book data
+*   @param int $id
+*   @return $book|null
+*/
+function books_add(string $title, string $author, string $desc='', string $synop='') {
+    $bindings = [$title, $author, $desc, $synop];
+
+    $queryResult = query('INSERT INTO `books` (`title`, `author`, `desc`, `synopsis`) VALUE (?, ?, ?, ?, ?);', $bindings);
+
+    return (bool) $queryResult;
+}
+
+
+/*  edit one book data by its id
+*   @param int $id
+*   @return $book|null
+*/
+function books_update(int $id, string $title='', string $author='', string $desc='', string $synop='') {
+    // fail case: invalid (negative) id
+    if ($id < 0) {
+        return false;
+    }
+
+    $bindings = [$title, $author, $desc, $synop, $id];
+
+    $queryResult = query('UPDATE `books` SET `title` = ?, `author` = ?, `desc` = ?, `synopsis` = ? WHERE `id` = ?;', $bindings);
+
+    return (bool) $queryResult;
+}

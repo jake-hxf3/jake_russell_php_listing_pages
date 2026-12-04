@@ -48,7 +48,6 @@ function query(string $query, array $bindings = []) {
 
     $result = mysqli_stmt_get_result($statement);
     if(!$result) {
-        //error_log('Unable to get the queried data', 1)
         return null;
     }
 

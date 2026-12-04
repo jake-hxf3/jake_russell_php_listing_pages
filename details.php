@@ -17,6 +17,8 @@ if (!$book) {
     exit;
 }
 
+//$cover_url = '';
+
 $cover_url = bookCover_getMaxRes($id);
 
 $genres  = books_getGenreData($id);

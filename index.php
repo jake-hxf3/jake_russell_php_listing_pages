@@ -37,7 +37,7 @@ $bfetched       = false;
                     </ul>                
                 </nav>
             <div id="login" class="col-start-12 col-end-13">
-                <a href="#">LOGIN</a>
+                <a href="#" class="link-reset">LOGIN</a>
             </div>            
         </div>
 

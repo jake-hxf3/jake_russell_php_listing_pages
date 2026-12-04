@@ -76,7 +76,7 @@ function bookCover_getMaxRes(int $id) {
 
 
 
-/*  upload a book cover to the database
+/*  upload a book cover to the database, replacing the old image with the same source
 *   @param int $book_id
 *   @param string $filename
 */
@@ -90,8 +90,7 @@ function bookCover_upload(int $book_id, string $filename) {
     if(!filter_var($filename, FILTER_VALIDATE_URL)) {
         // look in the images folder if the url isn't correct
         
-        $dir = dirname(__DIR__, 3).'/images'.'/';
-        $file = $dir.$filename;
+        $file = "images/".$filename;
         
         if(!is_file($file)) {
             return;
@@ -109,9 +108,40 @@ function bookCover_upload(int $book_id, string $filename) {
     query($query, $bindings);
 }
 
+
+/* the following function collects the image files in the images folder that starts with the bookId
+*   it may replace the entire old image entries with that bookId
 /* by default the images have this naming convention:
 *   bookId_cscale,w_resolution.jpg
-*  the following function collects the image files in the images folder, extract data from the file names and add into the database
+*   @param int $book_id
+*   @param string $filename
+*/
+function bookCover_uploadAllByBookId(int $book_id, bool $replace = false) {
+    if($book_id < 0) {
+        return;
+    }
+
+    if($replace) {
+        query("DELETE FROM `images` WHERE `images`.`book_id` = ?", [$book_id]);
+    }
+
+    foreach (glob("images/".$book_id."*.{jpg,png,gif,webp}", GLOB_BRACE) as $path) {
+        $file = basename($path);
+        //var_dump($file);
+
+        $res = (int)(getimagesize($path)[0] ?? 0);
+
+        query("DELETE FROM `images` WHERE `images`.`source` = ?", [$file]);
+
+        $query = "INSERT INTO `images`(`book_id`, `source`, `resolution`) VALUES (?, ?, ?)";
+        $bindings = [$book_id, $file, $res];
+
+        query($query, $bindings);
+    }
+}
+
+
+/* the following function collects the image files in the images folder, extract data from the file names and add into the database
 *  however it will also delete the existing images
 */
 function bookCover_uploadEntireFolder() {

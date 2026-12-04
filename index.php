@@ -20,8 +20,21 @@ $bfetched       = false;
     <title>PLUTEUS | MORTIS - Specials</title>
 </head>
 <body>
-    <header>
-        <h1>The MORTIS Shelf</h1>
+    <header class=grid-con>
+        <h1 class="hidden">The MORTIS Shelf</h1>
+        <div id="main-logo">
+            <img src="images/PLUTEUS.svg" alt="PLUTEUS main logo">
+        </div>
+        <button id="burger" aria-label="toggle mobile menu" aria-controls="burger-menu" class=" col-start-4 col-end-5">≡</button>
+            <nav id="burger-menu" class="col-span-full m-col-start-4 m-col-end-13">
+                <h2 class="hidden">Main Navigation</h2>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Explore</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Authors</a></li>
+                </ul>                
+            </nav>
     </header>
     <main>
         <search>

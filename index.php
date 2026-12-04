@@ -21,7 +21,7 @@ $bfetched       = false;
 </head>
 <body>
     <header>
-        <h1>The MORTIS Shelf</h1>
+        <h1>MORTIS Shelf</h1>
         <div id="main-header" class="grid-con">
             <div id="main-logo">
                 <img src="images/PLUTEUS.svg" alt="PLUTEUS main logo">

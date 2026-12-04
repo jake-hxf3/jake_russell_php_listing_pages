@@ -53,7 +53,7 @@ $bfetched       = false;
         <section>
             <h2 class="hidden">List of books</h2>
 
-            <ul>        
+            <ul id="booklist">        
             <!--Loop and do the fetching from the query result until all is loaded. We should get an associative array with string fields-->
             <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
                 <li>

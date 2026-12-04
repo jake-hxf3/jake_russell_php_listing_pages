@@ -67,7 +67,7 @@ $gfetched = false;
                     <?php echo $book['author']; ?>
                 </p>
                 <ul class="book-genre">
-                    <h3>Genres</h3>
+                    <h3 class="hidden">Genres</h3>
                     <!--Print out each genre while looping and fetching from the mySQLi object.-->
                     <?php while ($genre = mysqli_fetch_assoc($genres)):?>
                         <li><?php echo $genre['name']; ?></li>
@@ -82,8 +82,8 @@ $gfetched = false;
                 </ul>
                 <h3 class="hidden">Short description</h3>
                 <p class="book-desc"><?php echo $book['desc']?></p>
-                <button>Add to My Shelf</button>
-                <button>See on Amazon</button>
+                <button class="btn-blue">Add to My Shelf</button>
+                <button class="btn-orange">See on Amazon</button>
             </section>            
         </div>
 

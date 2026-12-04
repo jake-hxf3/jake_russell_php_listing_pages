@@ -45,8 +45,8 @@ $bfetched       = false;
     <main>
         <search>
             <h2 class="hidden">Search a book by title or author</h2>
-            <form action="index.php" method="GET">
-                <label for="search">Search:</label>
+            <form id="booksearch" action="index.php" method="GET">
+                <label for="search" class="hidden">Search:</label>
                 <!--The method is GET, so that will set the search attribute to the URL and set the $search variable to the input value.-->
                 <input type="text" id="search" name="search" placeholder="Book title/author" value="<?php echo $search; ?>">
                 <button id="search-btn" type="submit">

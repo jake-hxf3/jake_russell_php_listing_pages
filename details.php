@@ -17,6 +17,7 @@ if (!$book) {
     exit;
 }
 
+
 $genres  = getGenresByBookId($id);
 // if the any of genres is fetched
 $gfetched = false;

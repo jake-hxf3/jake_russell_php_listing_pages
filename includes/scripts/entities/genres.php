@@ -6,7 +6,7 @@ require_once __DIR__.'/../database.php';
 /*  get the mySQLi object for genres based on the book id
 *   // To be used in the book detail page
 *   @param int $id
-*   @return $genres|null
+*   @return $queryResult|null
 */
 function getGenresByBookId(int $id) {
     // fail case: invalid (negative) id

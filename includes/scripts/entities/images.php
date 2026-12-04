@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__.'/../database.php';
+
+/*  get the mySQLi object for images based on the book id
+*   @param int $id
+*   @return $queryResult|null
+*/
+function bookCover_getData(int $id) {
+    // fail case: invalid (negative) id and resolution
+    if ($id < 1) {
+        return null;
+    }
+
+    $query = "SELECT * FROM images WHERE images.book_id = ?";
+
+    $queryResult = query($query, [$id]);
+
+    if(!$queryResult) {
+        return null;
+    }
+    return $queryResult;
+}
+
+/*  get maximum resolution book cover url
+*   @param int $id
+*   @return $max|null
+*/
+

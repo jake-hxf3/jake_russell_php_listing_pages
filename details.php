@@ -59,32 +59,41 @@ $gfetched = false;
     </header>
     <main>
         <div id="book-intro" class="grid-con">
-            <img src="<?php echo $cover_url ?>" alt="Book Cover" class="col-span-full m-col-span-5">
-            <section id="book-intro-text" class="col-span-full m-col-span-7">
-                <h2 class="book-title"><?php echo $book['title']; ?></h2>
-                <p class="book-author">
-                    <span class="hidden">by</span>
-                    <?php echo $book['author']; ?>
-                </p>
-                <ul class="book-genre">
-                    <h3 class="hidden">Genres</h3>
-                    <!--Print out each genre while looping and fetching from the mySQLi object.-->
-                    <?php while ($genre = mysqli_fetch_assoc($genres)):?>
-                        <li><?php echo $genre['name']; ?></li>
-                    <?php 
-                        $gfetched = true;
-                        endwhile;
-                    ?>  
-                    <!-- If none is fetched (the variable is unset) then show the following -->
-                    <?php if(!$gfetched):?>
-                        <li>Unknown</li>
-                    <?php endif ?>
-                </ul>
-                <h3 class="hidden">Short description</h3>
-                <p class="book-desc"><?php echo $book['desc']?></p>
-                <button class="btn-blue btn-action">Add to My Shelf</button>
-                <button class="btn-orange btn-action">See on Amazon</button>
-            </section>            
+            <img src="<?php echo $cover_url ?>" alt="Book Cover" class="book-cover col-span-full m-col-start-2 m-col-end-6">
+            <div id="book-intro-text" class="col-span-full m-col-start-7 m-col-end-12">
+                <section>
+                    <h2 class="book-title"><?php echo $book['title']; ?></h2>
+                    <p class="book-author">
+                        <span class="hidden">by</span>
+                        <?php echo $book['author']; ?>
+                    </p>                    
+                </section>
+
+                <section>
+                    <h3 class="hidden">Short description</h3>
+                    <ul class="book-genre">
+                        <p class="hidden">Genres</p>
+                        <!--Print out each genre while looping and fetching from the mySQLi object.-->
+                        <?php while ($genre = mysqli_fetch_assoc($genres)):?>
+                            <li><?php echo $genre['name']; ?></li>
+                        <?php 
+                            $gfetched = true;
+                            endwhile;
+                        ?>  
+                        <!-- If none is fetched (the variable is unset) then show the following -->
+                        <?php if(!$gfetched):?>
+                            <li>Unknown</li>
+                        <?php endif ?>
+                    </ul>
+
+                    <p class="book-desc"><?php echo $book['desc']?></p>
+                </section>
+
+                <div class="book-btns">
+                    <button class="btn-blue btn-action">Add to My Shelf</button>
+                    <button class="btn-orange btn-action">See on Amazon</button>
+                </div>
+            </div>            
         </div>
 
         <section>

@@ -38,7 +38,13 @@ $bfetched       = false;
                     
                     <div id="login">
                         <a href="#" class="link-reset">LOGIN</a>
-                    </div>   
+                        <a href="#" class="link-reset">
+                            <span class="hidden">Check Your Shelf</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6" focusable="false" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                            </svg>
+                        </a>
+                    </div> 
                 </nav>         
         </div>
 
@@ -66,7 +72,15 @@ $bfetched       = false;
             <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
                 <li class="col-span-2 m-col-span-3">
                     <a href="details.php?id=<?php echo $book['id']; ?>">
-                        <img class="book-cover" src="<?php echo bookCover_getMaxRes($book['id']); ?>" alt="Book Cover Thumbnail">
+                        <img class="book-cover" 
+                            sizes="40vw, (min-width: 768px) 21vw"
+                            srcset="<?php 
+                                $srcdata = bookCover_getSrcset($book['id']);
+                                echo $srcdata['srcset']; 
+                            ?>"
+                            src="<?php echo $srcdata['src']; ?>" 
+                            loading="lazy"
+                            alt="Book Cover Thumbnail">
                         <span class="li-title"><?php echo $book['title']; ?></span>
                         <span class="hidden">by</span>
                         <span class="li-author"><?php echo $book['author']; ?></span>
@@ -80,7 +94,7 @@ $bfetched       = false;
 
             <!-- If no book is fetched, show the following -->
             <?php if(!$bfetched):?>
-                <p>Sorry, there's currently no book in our database</p>
+                <p>Sorry, there's currently no such book in our database</p>
             <?php endif ?>
 
         </section>

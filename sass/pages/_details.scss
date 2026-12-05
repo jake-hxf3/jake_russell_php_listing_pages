@@ -2,8 +2,9 @@
 
 #book-intro {
     .book-cover {
+        object-position: top;
+        max-height: 90dvh;
         margin-bottom: 2rem;
-        object-fit: cover;
         justify-self: end;
     }
 }

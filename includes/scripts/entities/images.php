@@ -6,7 +6,7 @@ require_once __DIR__.'/../database.php';
 /*  validate and standardize book cover url
 *   //in the database the URL column is given as either a file name (implied within the images folder) or an actual web url
 *   @param int $id
-*   @return $max|null
+*   @return string $string
 */
 function bookCover_stdLink(string $string) {
     // if it's a web URL return immediately
@@ -27,6 +27,7 @@ function bookCover_stdLink(string $string) {
     return $string;
 }
 
+
 /*  get the mySQLi object for images based on the book id
 *   @param int $id
 *   @return $queryResult|null
@@ -45,6 +46,38 @@ function bookCover_getData(int $id) {
         return null;
     }
     return $queryResult;
+}
+
+/*  get all resolutions for the book cover url and return an array of strings
+//  the first is for the srcset, the second is the src fallback filename
+*   @param int $id
+*   @return array $srcdata|null
+*/
+function bookCover_getSrcset(int $id) {
+    $data = bookCover_getData($id);
+    if(!$data) {
+        return null;
+    }
+
+    $srcdata = [
+        'srcset' => '',
+        'src' => '',
+    ];
+
+    while($images = mysqli_fetch_assoc($data)) {
+        $filename = $images['source'] ?? '';
+        $filename = bookCover_stdLink($filename);
+        $res = $images['resolution'] ?? '';
+
+        if(!$srcdata['src']) {
+            $srcdata['src'] = $filename;
+        }
+
+        // format: images/name.jpg 300w,
+        $srcdata['srcset'] .= $filename." ".$res."w, ";
+    }
+
+    return $srcdata;
 }
 
 /*  get maximum resolution book cover url
@@ -150,7 +183,6 @@ function bookCover_uploadEntireFolder() {
     foreach (glob("images/*.{jpg,png,gif,webp}", GLOB_BRACE) as $path) {
         $file = basename($path);
         $filename = pathinfo($path, PATHINFO_FILENAME);
-        //$info = preg_split("/_cscale,w_/",$filename);
 
         // upload to $book_id = 1 by default
         $book_id = (int)$filename ?: 1;

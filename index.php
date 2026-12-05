@@ -87,14 +87,17 @@ $bfetched       = false;
 
     </main>
 
-    <footer>
+    <footer class="grid-con">
         <h2 class="hidden">Main Footer</h2>
+        <div id="footer-info" class="col-span-full m-col-span-6">
             <div class="main-logo">
                 <img src="images/PLUTEUS.svg" alt="PLUTEUS main logo">
             </div>
-            <p>© Copyright 2026 Pluteus, Inc.</p>
+            <p>© Copyright 2026 Pluteus, Inc.</p>            
+        </div>
+
         
-        <nav id="footer-menu">
+        <nav id="footer-menu" class="col-span-2 m-col-start-9 m-col-end-13">
             <h2 class="hidden">Footer navigation</h2>
             <ul>
                 <li><a href="#">Home</a></li>
@@ -103,11 +106,6 @@ $bfetched       = false;
                 <li><a href="#">Authors</a></li>
             </ul>           
         </nav>
-
-        <section>
-            <h2 class="hidden">See us on Social Media</h2>
-
-        </section>
     </footer>
 
     <script type="text/javascript" src="main.js"></script>

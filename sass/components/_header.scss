@@ -14,7 +14,6 @@ nav {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        align-items: end;
     }
 
     ul li a {
@@ -28,10 +27,10 @@ nav {
 
 #main-header{
     background-color: A.$gray-2;
-    align-content: center;
+    align-items: center;
     color: #fff;
-    padding: 1rem; 
-    margin-bottom: 5rem;
+    padding: 1rem;
+    margin-bottom: 3rem;
 
     .main-logo {
         @include A.flex-center;
@@ -43,6 +42,7 @@ nav {
 
 #burger {
     justify-self: end;
+    height: fit-content;
 }
 
 #burger-menu {
@@ -53,6 +53,7 @@ nav {
 
     ul {
         margin-block: 2rem;
+        align-items: end;
     }
 }
 

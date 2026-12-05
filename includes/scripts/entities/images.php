@@ -150,7 +150,6 @@ function bookCover_uploadEntireFolder() {
     foreach (glob("images/*.{jpg,png,gif,webp}", GLOB_BRACE) as $path) {
         $file = basename($path);
         $filename = pathinfo($path, PATHINFO_FILENAME);
-        //$info = preg_split("/_cscale,w_/",$filename);
 
         // upload to $book_id = 1 by default
         $book_id = (int)$filename ?: 1;

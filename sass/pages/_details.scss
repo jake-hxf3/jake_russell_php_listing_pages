@@ -1,11 +1,6 @@
 @use '../abstracts/' as A;
 
 #book-intro-text {
-    button {
-        display: block;
-        margin-bottom: 0.5rem;
-    }
-
     .book-author {
         margin-top: 0.5rem;
         margin-bottom: 5rem;
@@ -23,9 +18,23 @@
 
 
     .book-btns {
-        margin-top: 4.5rem;
+        @include A.flex-column;
+        margin-top: 3.5rem;
+        width: 100%;
         align-self: start;
         justify-self: end;
+        align-items: flex-start;
+
+        button {
+            display: block;
+            margin-bottom: 0.5rem;
+            min-width: 60%;
+        }
+
+        button:last-child {
+            align-self: flex-end;
+        }
+
     }
 
 

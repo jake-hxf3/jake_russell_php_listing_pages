@@ -9,7 +9,7 @@
 #book-intro-text {
     .book-author {
         margin-top: 0.5rem;
-        margin-bottom: 15%;
+        margin-bottom: 7%;
     }
 
     .book-genre {
@@ -25,7 +25,7 @@
 
     .book-btns {
         @include A.flex-column;
-        margin-top: 3.5rem;
+        margin-top: 10%;
         width: 100%;
         align-self: start;
         justify-self: end;
@@ -54,7 +54,7 @@
 }
 
 #book-about {
-    margin-top: 5rem;
+    margin-top: min(20%, 4rem);
 }
 
 #book-about-intro {
@@ -73,5 +73,13 @@
         justify-content: end;
         width: 85%;
         border-bottom: 2px solid #fff;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    #book-intro-text {
+        .book-author {
+            margin-bottom: 15%;
+        }
     }
 }

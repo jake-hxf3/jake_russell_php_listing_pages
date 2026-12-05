@@ -82,6 +82,7 @@ a {
 .book-desc {
     @extend %heading;
     font-weight: 400;
+    font-size: 1.25rem;
 }
 
 .book-genre {
@@ -95,4 +96,8 @@ a {
     text-transform: uppercase;
     font-size: 1.5rem;
     font-weight: 800;
+}
+
+.book-synop {
+    line-height: 1.75em;
 }

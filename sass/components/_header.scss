@@ -8,37 +8,45 @@ header {
     }
 }
 
-#main-header{
-    background-color: darkolivegreen;
-    color: #fff;
-    padding: 30px 50px; 
-    margin-bottom: 100px;
-
-    .main-logo {
-        height: 3rem;
-    }
-}
-
 nav {
     ul {
         @extend %nav-list;
     }
 
-    ul li {
-        margin-right: 20px;
-    }
-
-    ul li:last-child {
-        margin-right: 0px;
+    ul li:not(:last-child) {
+        margin-right: 1.5rem;
     }
 
     ul li a {
         @extend %reset-links;
+
+        &:hover {
+            filter: brightness(90%);
+        }
     }    
 }
 
+#main-header{
+    background-color: A.$gray-2;
+    align-content: center;
+    color: #fff;
+    padding: 30px 50px; 
+    margin-bottom: 5rem;
+
+    .main-logo {
+        @include A.flex-center;
+        height: 3rem;
+    }
+}
+
+
+
 #login {
     font-weight: 700;
+
+    a:hover {
+        filter: brightness(90%);
+    }
 }
 
 @media screen and (min-width: 768px) {
@@ -47,6 +55,11 @@ nav {
     }
 
     #burger-menu {
-        align-self: end;
+        @include A.flex-center-vert;
+        justify-content: space-between;
+
+        ul {
+            margin: 0 auto;
+        }
     }
 }

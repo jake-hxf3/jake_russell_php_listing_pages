@@ -23,22 +23,23 @@ $bfetched       = false;
     <header>
         <h1>MORTIS Shelf</h1>
         <div id="main-header" class="grid-con">
-            <div class="main-logo">
+            <div class="main-logo col-span-2">
                 <img src="images/PLUTEUS.svg" alt="PLUTEUS main logo">
             </div>
             <button id="burger" aria-label="toggle mobile menu" aria-controls="burger-menu" class=" col-start-4 col-end-5">≡</button>
-                <nav id="burger-menu" class="col-span-full m-col-start-2 m-col-end-12">
+                <nav id="burger-menu" class="col-span-full m-col-start-3 m-col-end-12">
                     <h2 class="hidden">Main Navigation</h2>
                     <ul>
                         <li><a href="index.php">Home</a></li>
                         <li><a href="#">Explore</a></li>
                         <li><a href="#">Blog</a></li>
                         <li><a href="#">Authors</a></li>
-                    </ul>                
-                </nav>
-            <div id="login" class="col-start-12 col-end-13">
-                <a href="#" class="link-reset">LOGIN</a>
-            </div>            
+                    </ul>     
+                    
+                    <div id="login">
+                        <a href="#" class="link-reset">LOGIN</a>
+                    </div>   
+                </nav>         
         </div>
 
     </header>

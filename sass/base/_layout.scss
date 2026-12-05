@@ -3,7 +3,11 @@ body {
 
 }
 
-main, footer, header h1 {
+main, footer{
+    padding-inline: 2rem;
+}
+
+header h1 {
     padding-inline: 2rem;
 }
 

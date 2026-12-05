@@ -51,7 +51,8 @@ a {
     }
 
     &:hover {
-      filter: brightness(60%);
+        color: A.$blue-2;
+        filter: brightness(60%);
     }
 }
 

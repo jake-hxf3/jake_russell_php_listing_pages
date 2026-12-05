@@ -12,15 +12,20 @@ body {
     color: white;
 }
 
+// extends
 %heading {
     font-family: A.$title-font;
     font-weight: 700;
 }
 
-p, %paragraph {
+%paragraph {
     font-family: A.$main-font;
     font-weight: 400;
-    font-size: 1rem;
+    font-size: 1rem;    
+}
+
+p {
+    @extend %paragraph;
 }
 
 h1 {
@@ -50,6 +55,18 @@ a {
     }
 }
 
+
+
+.li-title {
+    @extend %heading;
+    font-size: 1.67rem;
+    line-height: 0.85em;
+    margin-bottom: 0.5rem;
+}
+
+
+
+
 .book-title {
     @extend %heading;
     font-weight: 800;
@@ -73,8 +90,9 @@ a {
     font-weight: 800;
 }
 
-
-.li-title {
-    @extend .book-title;
-    font-size: 1.67rem;
+.book-about {
+    @extend %paragraph;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    font-weight: 800;
 }

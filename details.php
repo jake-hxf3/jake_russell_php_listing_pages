@@ -96,11 +96,14 @@ $gfetched = false;
             </div>            
         </div>
 
-        <section>
-            <h2>About</h2>
-            <a href="index.php">Back to List</a>
-            <p class="book-synop"><?php echo $book['synopsis']?></p>
-        </section>
+        <div class="grid-con">
+            <section class="col-span-full m-col-start-2 m-col-end-12">
+                <h2 class="book-about">About</h2>
+                <a href="index.php">Back to List</a>
+                <p class="book-synop"><?php echo $book['synopsis']?></p>
+            </section>            
+        </div>
+
 
     </main>
 

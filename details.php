@@ -106,14 +106,16 @@ $gfetched = false;
             </div>            
         </div>
 
-        <div id="book-about">
-            <section id="book-about-intro">
-                <h2 class="book-about">About</h2>
-                <div class="book-about-link-con">
-                    <a href="index.php" class="link-back link-reset">Back to List</a>                    
-                </div>
-            </section>
-            <p class="book-synop"><?php echo $book['synopsis']?></p>
+        <div class="grid-con">
+            <div id="book-about" class="col-span-full m-col-start-5 m-col-end-13">
+                <section id="book-about-intro">
+                    <h2 class="book-about">About</h2>
+                    <div class="book-about-link-con">
+                        <a href="index.php" class="link-back link-reset">Back to List</a>                    
+                    </div>
+                </section>
+                <p class="book-synop"><?php echo $book['synopsis']?></p>
+            </div>
         </div>
 
     </main>

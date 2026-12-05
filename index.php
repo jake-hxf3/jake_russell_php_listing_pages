@@ -94,7 +94,7 @@ $bfetched       = false;
 
             <!-- If no book is fetched, show the following -->
             <?php if(!$bfetched):?>
-                <p>Sorry, there's currently no book in our database</p>
+                <p>Sorry, there's currently no such book in our database</p>
             <?php endif ?>
 
         </section>

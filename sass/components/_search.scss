@@ -22,3 +22,27 @@
         color: inherit;
     }
 }
+
+#search-btn {
+    height: 80%;
+    padding-inline: 2em;
+    font-weight: 800;
+}
+
+#search-btn-txt {
+    display: none;
+}
+
+#search-btn-arrows {
+    display: inline;
+}
+
+@media screen and (min-width: 768px) {
+    #search-btn-arrows {
+        display: none;
+    }
+
+    #search-btn-txt {
+        display: inline;
+    }
+}

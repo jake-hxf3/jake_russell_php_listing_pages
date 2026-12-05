@@ -1,13 +1,15 @@
 body {
     min-width: fit-content;
+
 }
 
-main, h1 {
-    padding-inline: 30px;
+main, footer, header h1 {
+    padding-inline: 2rem;
 }
 
 main {
     margin-top: 2rem;
+    margin-bottom: 5rem;
 }
 
 @media screen and (min-width: 300px) {

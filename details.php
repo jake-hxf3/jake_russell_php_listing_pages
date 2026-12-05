@@ -59,8 +59,8 @@ $gfetched = false;
     </header>
     <main>
         <div id="book-intro" class="grid-con">
-            <img src="<?php echo $cover_url ?>" alt="Book Cover" class="book-cover col-span-full m-col-start-2 m-col-end-6">
-            <div id="book-intro-text" class="col-span-full m-col-start-7 m-col-end-12">
+            <img src="<?php echo $cover_url ?>" alt="Book Cover" class="book-cover col-span-full m-col-start-1 m-col-end-6">
+            <div id="book-intro-text" class="col-span-full m-col-start-7 m-col-end-13">
                 <section>
                     <h2 class="book-title"><?php echo $book['title']; ?></h2>
                     <p class="book-author">
@@ -96,14 +96,15 @@ $gfetched = false;
             </div>            
         </div>
 
-        <div class="grid-con">
-            <section class="col-span-full m-col-start-2 m-col-end-12">
+        <div id="book-about">
+            <section id="book-about-intro">
                 <h2 class="book-about">About</h2>
-                <a href="index.php">Back to List</a>
-                <p class="book-synop"><?php echo $book['synopsis']?></p>
-            </section>            
+                <div class="book-about-link-con">
+                    <a href="index.php" class="link-back link-reset">Back to List</a>                    
+                </div>
+            </section>
+            <p class="book-synop"><?php echo $book['synopsis']?></p>
         </div>
-
 
     </main>
 

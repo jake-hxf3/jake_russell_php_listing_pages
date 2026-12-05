@@ -17,9 +17,8 @@ if (!$book) {
     exit;
 }
 
-//$cover_url = '';
-
-$cover_url = bookCover_getMaxRes($id);
+$srcset = bookCover_getSrcset($id);
+$src = bookCover_getMaxRes($id);
 
 $genres  = books_getGenreData($id);
 // if the any of genres is fetched
@@ -60,7 +59,12 @@ $gfetched = false;
     </header>
     <main>
         <div id="book-intro" class="grid-con">
-            <img src="<?php echo $cover_url ?>" alt="Book Cover" class="book-cover col-span-full m-col-start-1 m-col-end-6">
+            <img 
+                sizes="80vw, (min-width: 768px) 30vw"
+                srcset="<?php echo $srcset ?>"
+                src="<?php echo $src ?>" 
+                alt="Book Cover" class="book-cover col-span-full m-col-start-1 m-col-end-6">
+                
             <div id="book-intro-text" class="col-span-full m-col-start-7 m-col-end-13">
                 <section>
                     <h2 class="book-title"><?php echo $book['title']; ?></h2>

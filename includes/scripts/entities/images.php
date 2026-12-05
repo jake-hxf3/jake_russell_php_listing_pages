@@ -6,7 +6,7 @@ require_once __DIR__.'/../database.php';
 /*  validate and standardize book cover url
 *   //in the database the URL column is given as either a file name (implied within the images folder) or an actual web url
 *   @param int $id
-*   @return $max|null
+*   @return string $string
 */
 function bookCover_stdLink(string $string) {
     // if it's a web URL return immediately
@@ -27,6 +27,7 @@ function bookCover_stdLink(string $string) {
     return $string;
 }
 
+
 /*  get the mySQLi object for images based on the book id
 *   @param int $id
 *   @return $queryResult|null
@@ -45,6 +46,31 @@ function bookCover_getData(int $id) {
         return null;
     }
     return $queryResult;
+}
+
+/*  get all resolutions for the book cover url and return an array of strings
+//  the first string is the srcset and the second is the main src
+*   @param int $id
+*   @return array $srcset
+*/
+function bookCover_getSrcset(int $id) {
+    $data = bookCover_getData($id);
+    if(!$data) {
+        return '';
+    }
+
+    $srcset = '';
+
+    while($images = mysqli_fetch_assoc($data)) {
+        $filename = $images['source'] ?? '';
+        $filename = bookCover_stdLink($filename);
+        $res = $images['resolution'] ?? '';
+
+        // format: images/name.jpg 300w,
+        $srcset .= $filename." ".$res."w, ";
+    }
+
+    return $srcset;
 }
 
 /*  get maximum resolution book cover url

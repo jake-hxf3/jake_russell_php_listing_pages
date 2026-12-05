@@ -10,11 +10,11 @@ header {
 
 nav {
     ul {
-        @extend %nav-list;
-    }
-
-    ul li:not(:last-child) {
-        margin-right: 1.5rem;
+        @extend %reset-list;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: end;
     }
 
     ul li a {
@@ -30,15 +30,37 @@ nav {
     background-color: A.$gray-2;
     align-content: center;
     color: #fff;
-    padding: 30px 50px; 
+    padding: 1rem; 
     margin-bottom: 5rem;
 
     .main-logo {
         @include A.flex-center;
         height: 3rem;
+        justify-self: start;
     }
 }
 
+
+#burger {
+    justify-self: end;
+}
+
+#burger-menu {
+    font-size: 1.5rem;
+    border-top: 2px solid #fff;
+    transition: all 0.25s linear;
+    text-align: right;
+
+    ul {
+        margin-block: 2rem;
+    }
+}
+
+#burger[aria-expanded=false]+#burger-menu {
+    max-height: 0;
+    visibility: hidden;
+    opacity: 0;
+}
 
 
 #login {
@@ -50,16 +72,36 @@ nav {
 }
 
 @media screen and (min-width: 768px) {
+    nav{
+        ul {
+            flex-direction: row;
+            align-items: center;
+        }
+        
+        ul li:not(:last-child) {
+            margin-right: 1.5rem;
+        }
+    }
+
     #burger {
         display: none;
     }
 
     #burger-menu {
         @include A.flex-center-vert;
+        border-top: none;
         justify-content: space-between;
+        font-size: inherit;
 
         ul {
             margin: 0 auto;
         }
+    }
+
+
+    #burger[aria-expanded=false]+#burger-menu {
+        max-height: 100vh;
+        visibility: visible;
+        opacity: 1;
     }
 }

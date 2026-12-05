@@ -49,14 +49,13 @@ function bookCover_getData(int $id) {
 }
 
 /*  get all resolutions for the book cover url and return an array of strings
-//  the first string is the srcset and the second is the main src
 *   @param int $id
-*   @return array $srcset
+*   @return string $srcset|null
 */
 function bookCover_getSrcset(int $id) {
     $data = bookCover_getData($id);
     if(!$data) {
-        return '';
+        return null;
     }
 
     $srcset = '';

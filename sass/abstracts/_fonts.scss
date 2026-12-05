@@ -1,0 +1,8 @@
+@use 'mixins' as M;
+
+@include M.fontFace("Avenir", "../fonts/Avenir-Book", 400, normal);
+@include M.fontFace("Avenir", "../fonts/Avenir-Black", 700, normal);
+@include M.fontFace("Avenir", "../fonts/Avenir-Heavy", 800, normal);
+
+
+@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800;900;1000&display=swap');

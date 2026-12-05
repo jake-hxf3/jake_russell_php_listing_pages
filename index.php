@@ -21,36 +21,38 @@ $bfetched       = false;
 </head>
 <body>
     <header>
-        <h1>The MORTIS Shelf</h1>
+        <h1>MORTIS Shelf</h1>
         <div id="main-header" class="grid-con">
-            <div id="main-logo">
+            <div class="main-logo col-span-2">
                 <img src="images/PLUTEUS.svg" alt="PLUTEUS main logo">
             </div>
-            <button id="burger" aria-label="toggle mobile menu" aria-controls="burger-menu" class=" col-start-4 col-end-5">≡</button>
-                <nav id="burger-menu" class="col-span-full m-col-start-2 m-col-end-12">
+            <button id="burger" aria-label="toggle mobile menu" aria-controls="burger-menu" aria-expanded="false" class="col-start-4 col-end-5">≡</button>
+                <nav id="burger-menu" class="col-span-full m-col-start-3 m-col-end-12">
                     <h2 class="hidden">Main Navigation</h2>
                     <ul>
-                        <li><a href="#">Home</a></li>
+                        <li><a href="index.php">Home</a></li>
                         <li><a href="#">Explore</a></li>
                         <li><a href="#">Blog</a></li>
                         <li><a href="#">Authors</a></li>
-                    </ul>                
-                </nav>
-            <div id="login" class="col-start-12 col-end-13">
-                <a href="#" class="link-reset">LOGIN</a>
-            </div>            
+                    </ul>     
+                    
+                    <div id="login">
+                        <a href="#" class="link-reset">LOGIN</a>
+                    </div>   
+                </nav>         
         </div>
 
     </header>
     <main>
         <search>
             <h2 class="hidden">Search a book by title or author</h2>
-            <form action="index.php" method="GET">
-                <label for="search">Search:</label>
+            <form id="booksearch" action="index.php" method="GET">
+                <label for="search" class="hidden">Search:</label>
                 <!--The method is GET, so that will set the search attribute to the URL and set the $search variable to the input value.-->
                 <input type="text" id="search" name="search" placeholder="Book title/author" value="<?php echo $search; ?>">
-                <button id="search-btn" type="submit">
-                    <span id="search-btn-txt" focusable="false">SEARCH</span>
+                <button id="search-btn" class="btn-blue" type="submit">
+                    <span class="hidden">Search</span>
+                    <span id="search-btn-txt" aria-hidden="true" focusable="false">SEARCH</span>
                     <span id="search-btn-arrows" aria-hidden="true" focusable="false">&gt;&gt;</span>
                 </button>
             </form>            
@@ -64,9 +66,10 @@ $bfetched       = false;
             <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
                 <li class="col-span-2 m-col-span-3">
                     <a href="details.php?id=<?php echo $book['id']; ?>">
-                        <img src="<?php echo bookCover_getMaxRes($book['id']); ?>" alt="Book Cover Thumbnail">
+                        <img class="book-cover" src="<?php echo bookCover_getMaxRes($book['id']); ?>" alt="Book Cover Thumbnail">
                         <span class="li-title"><?php echo $book['title']; ?></span>
-                        <span class="li-author">by <?php echo $book['author']; ?></span>
+                        <span class="hidden">by</span>
+                        <span class="li-author"><?php echo $book['author']; ?></span>
                     </a>
                 </li>
             <?php
@@ -84,10 +87,27 @@ $bfetched       = false;
 
     </main>
 
-    <footer>
+    <footer class="grid-con">
         <h2 class="hidden">Main Footer</h2>
+        <div id="footer-info" class="col-span-full m-col-span-6">
+            <div class="main-logo">
+                <img src="images/PLUTEUS.svg" alt="PLUTEUS main logo">
+            </div>
+            <p>© Copyright 2026 Pluteus, Inc.</p>            
+        </div>
 
-        <p>© Copyright 2026 Pluteus, Inc.</p>
+        
+        <nav id="footer-menu" class="col-span-2 m-col-start-9 m-col-end-13">
+            <h2 class="hidden">Footer navigation</h2>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Explore</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Authors</a></li>
+            </ul>           
+        </nav>
     </footer>
+
+    <script type="text/javascript" src="main.js"></script>
 </body>
 </html>

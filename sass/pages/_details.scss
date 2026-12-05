@@ -1,0 +1,92 @@
+@use '../abstracts/' as A;
+
+#book-intro {
+    .book-cover {
+        margin-bottom: 2rem;
+        object-fit: cover;
+        justify-self: end;
+    }
+}
+
+#book-intro-text {
+    .book-author {
+        margin-top: 0.5rem;
+        margin-bottom: 7%;
+    }
+
+    .book-genre {
+        @extend %nav-list;
+        margin-bottom: 0.5rem;
+
+        li:not(:last-child)::after {
+            content: "/";
+            margin-inline: 1rem;
+        }
+    }
+
+
+    .book-btns {
+        @include A.flex-column;
+        margin-top: 10%;
+        width: 100%;
+        align-self: start;
+        justify-self: end;
+        align-items: flex-start;
+
+        button {
+            display: block;
+            margin-bottom: 5%;
+            min-width: 60%;
+        }
+
+        button:last-child {
+            align-self: flex-end;
+        }
+
+    }
+
+}
+
+.link-back {
+    font-weight: 800;
+
+    &::before {
+        content: "<< ";
+    }
+}
+
+#book-about {
+    margin-top: min(20%, 4rem);
+    max-width: 40rem;
+}
+
+#book-about-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 1rem;
+
+    .link-back {
+        text-align: right;
+        margin-bottom: 0.5rem;
+    }
+
+    .book-about-link-con {
+        display: flex;
+        justify-content: end;
+        width: 85%;
+        border-bottom: 2px solid #fff;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    #book-intro-text {
+        .book-author {
+            margin-bottom: 15%;
+        }
+
+        .book-btns {
+            margin-top: 12%;
+        }
+    }
+}

@@ -1,0 +1,25 @@
+@use '../abstracts' as A;
+
+footer {
+    background-color: A.$gray-2;
+    padding-top: 3rem;
+    padding-bottom: 5rem;
+}
+
+#footer-info {
+    margin-bottom: 2rem;
+
+    .main-logo {
+        margin-bottom: 0.7rem;
+    }
+}
+
+#footer-menu {
+    font-size: 1.5rem;
+}
+
+@media screen and (min-width: 768px) {
+    #footer-menu {
+        font-size: inherit;
+    }
+}

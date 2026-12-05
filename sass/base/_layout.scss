@@ -1,0 +1,23 @@
+body {
+    min-width: fit-content;
+
+}
+
+main, footer{
+    padding-inline: 2rem;
+}
+
+header h1 {
+    padding-inline: 2rem;
+}
+
+main {
+    margin-top: 2rem;
+    margin-bottom: 5rem;
+}
+
+@media screen and (min-width: 300px) {
+    body {
+        min-width: unset;
+    }
+}

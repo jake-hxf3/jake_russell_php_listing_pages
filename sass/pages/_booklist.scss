@@ -1,0 +1,28 @@
+@use '../abstracts' as A;
+
+#booklist {
+    @extend %reset-list;
+    margin-top: 3rem;
+
+    li {
+        margin-bottom: 3rem;
+
+    }
+
+    li a {
+        @include A.flex-column;
+        @extend %reset-links;
+    }
+
+    span {
+        display: block;
+    }
+
+}
+
+.book-cover {
+    aspect-ratio: 2/3;
+    object-fit: contain;
+    object-position: bottom;
+    margin-bottom: 1rem;
+}

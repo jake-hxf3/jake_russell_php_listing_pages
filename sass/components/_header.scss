@@ -1,0 +1,108 @@
+@use '../abstracts' as A;
+
+header {
+    @include A.flex-column;
+
+    h1 {
+        order: 1;
+    }
+}
+
+nav {
+    ul {
+        @extend %reset-list;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    ul li a {
+        @extend %reset-links;
+
+        &:hover {
+            filter: brightness(90%);
+        }
+    }    
+}
+
+#main-header{
+    background-color: A.$gray-2;
+    align-items: center;
+    color: #fff;
+    padding: 1rem;
+    margin-bottom: 3rem;
+
+    .main-logo {
+        @include A.flex-center;
+        height: 3rem;
+        justify-self: start;
+    }
+}
+
+
+#burger {
+    justify-self: end;
+    height: fit-content;
+}
+
+#burger-menu {
+    font-size: 1.5rem;
+    border-top: 2px solid #fff;
+    transition: all 0.25s linear;
+    text-align: right;
+
+    ul {
+        margin-block: 2rem;
+        align-items: end;
+    }
+}
+
+#burger[aria-expanded=false]+#burger-menu {
+    max-height: 0;
+    visibility: hidden;
+    opacity: 0;
+}
+
+
+#login {
+    font-weight: 700;
+
+    a:hover {
+        filter: brightness(90%);
+    }
+}
+
+@media screen and (min-width: 768px) {
+    nav{
+        ul {
+            flex-direction: row;
+            align-items: center;
+        }
+        
+        ul li:not(:last-child) {
+            margin-right: 1.5rem;
+        }
+    }
+
+    #burger {
+        display: none;
+    }
+
+    #burger-menu {
+        @include A.flex-center-vert;
+        border-top: none;
+        justify-content: space-between;
+        font-size: inherit;
+
+        ul {
+            margin: 0 auto;
+        }
+    }
+
+
+    #burger[aria-expanded=false]+#burger-menu {
+        max-height: 100vh;
+        visibility: visible;
+        opacity: 1;
+    }
+}

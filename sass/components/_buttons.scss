@@ -1,0 +1,42 @@
+@use '../abstracts' as A;
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    padding-inline: 0.75em;
+    background-color: A.$gray-1;
+    border: none;
+    transition: 0.25s linear all;
+    cursor: pointer;
+
+    &:hover {
+        filter: brightness(80%);
+    }
+}
+
+.btn-blue {
+    @extend button;
+    background-color: A.$blue-1;
+    color: #fff;
+}
+
+.btn-orange {
+    @extend button;
+    background-color: A.$orange-1;
+    color: #fff;
+}
+
+.btn-action {
+    padding: 1em;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+#burger {
+    font-size: 3.5rem;
+    padding: 0;
+    color: inherit;
+    background-color: transparent;
+    border: none;
+    text-align: right;
+}

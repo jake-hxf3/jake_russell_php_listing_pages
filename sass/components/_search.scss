@@ -1,0 +1,48 @@
+@use '../abstracts/' as A;
+
+#booksearch {
+    border-inline: none;
+    border-block: 3px solid A.$border-col-1;
+    @include A.flex-center-vert;
+    height: 3.5rem;
+}
+
+#search {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    padding-left: 1em;
+    font-family: inherit;
+    border: none;
+    background-color: transparent;
+    font-size: 1rem;
+
+    &::placeholder {
+        color: inherit;
+    }
+}
+
+#search-btn {
+    height: 80%;
+    padding-inline: 2em;
+    font-weight: 800;
+}
+
+#search-btn-txt {
+    display: none;
+}
+
+#search-btn-arrows {
+    display: inline;
+}
+
+@media screen and (min-width: 768px) {
+    #search-btn-arrows {
+        display: none;
+    }
+
+    #search-btn-txt {
+        display: inline;
+    }
+}

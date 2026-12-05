@@ -1,0 +1,104 @@
+@use "../abstracts/" as A;
+
+:root {
+    font-size: max(calc(4px + 1.25vw), 16px);
+}
+
+body {
+    font-family: 'Avenir', Helvetica, sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    background-color: black;
+    color: white;
+}
+
+// extends
+%heading {
+    font-family: A.$title-font;
+    font-weight: 700;
+}
+
+%paragraph {
+    font-family: A.$main-font;
+    font-weight: 400;
+    font-size: 1rem;    
+}
+
+p {
+    @extend %paragraph;
+}
+
+h1 {
+    @extend %heading;
+    font-size: 3rem;
+}
+
+h2 {
+    @extend h1;
+    font-weight: 400;
+}
+
+h3 {
+    @extend h2;
+    font-size: 1.5rem;
+}
+
+a {
+    transition: 0.25s linear all; 
+    
+    &.link-reset {
+        @extend %reset-links;
+    }
+
+    &:hover {
+        color: A.$blue-2;
+        filter: brightness(60%);
+    }
+}
+
+
+
+.li-title {
+    @extend %heading;
+    font-size: 1.67rem;
+    line-height: 0.85em;
+    margin-bottom: 0.5rem;
+}
+
+
+
+
+.book-title {
+    @extend %heading;
+    font-weight: 800;
+    line-height: 0.85em;
+}
+
+.book-author {
+    @extend %heading;
+    font-weight: 400;
+    font-size: 1.5rem;
+}
+
+.book-desc {
+    @extend %heading;
+    font-weight: 400;
+    font-size: 1.25rem;
+}
+
+.book-genre {
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.book-about {
+    @extend %paragraph;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.book-synop {
+    line-height: 1.75em;
+}

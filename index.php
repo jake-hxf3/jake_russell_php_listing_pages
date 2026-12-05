@@ -66,7 +66,15 @@ $bfetched       = false;
             <?php while ($book = mysqli_fetch_assoc($bookData)): ?>
                 <li class="col-span-2 m-col-span-3">
                     <a href="details.php?id=<?php echo $book['id']; ?>">
-                        <img class="book-cover" src="<?php echo bookCover_getMaxRes($book['id']); ?>" alt="Book Cover Thumbnail">
+                        <img class="book-cover" 
+                            sizes="40vw, (min-width: 768px) 21vw"
+                            srcset="<?php 
+                                $srcdata = bookCover_getSrcset($book['id']);
+                                echo $srcdata['srcset']; 
+                            ?>"
+                            src="<?php echo $srcdata['src']; ?>" 
+                            loading="lazy"
+                            alt="Book Cover Thumbnail">
                         <span class="li-title"><?php echo $book['title']; ?></span>
                         <span class="hidden">by</span>
                         <span class="li-author"><?php echo $book['author']; ?></span>

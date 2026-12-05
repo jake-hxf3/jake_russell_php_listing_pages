@@ -49,8 +49,9 @@ function bookCover_getData(int $id) {
 }
 
 /*  get all resolutions for the book cover url and return an array of strings
+//  the first is for the srcset, the second is the src fallback filename
 *   @param int $id
-*   @return string $srcset|null
+*   @return array $srcdata|null
 */
 function bookCover_getSrcset(int $id) {
     $data = bookCover_getData($id);
@@ -58,18 +59,25 @@ function bookCover_getSrcset(int $id) {
         return null;
     }
 
-    $srcset = '';
+    $srcdata = [
+        'srcset' => '',
+        'src' => '',
+    ];
 
     while($images = mysqli_fetch_assoc($data)) {
         $filename = $images['source'] ?? '';
         $filename = bookCover_stdLink($filename);
         $res = $images['resolution'] ?? '';
 
+        if(!$srcdata['src']) {
+            $srcdata['src'] = $filename;
+        }
+
         // format: images/name.jpg 300w,
-        $srcset .= $filename." ".$res."w, ";
+        $srcdata['srcset'] .= $filename." ".$res."w, ";
     }
 
-    return $srcset;
+    return $srcdata;
 }
 
 /*  get maximum resolution book cover url

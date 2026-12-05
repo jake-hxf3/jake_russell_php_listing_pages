@@ -17,8 +17,7 @@ if (!$book) {
     exit;
 }
 
-$srcset = bookCover_getSrcset($id);
-$src = bookCover_getMaxRes($id);
+$srcdata = bookCover_getSrcset($id);
 
 $genres  = books_getGenreData($id);
 // if the any of genres is fetched
@@ -61,8 +60,8 @@ $gfetched = false;
         <div id="book-intro" class="grid-con">
             <img 
                 sizes="80vw, (min-width: 768px) 30vw"
-                srcset="<?php echo $srcset ?>"
-                src="<?php echo $src ?>" 
+                srcset="<?php echo $srcdata['srcset'] ?>"
+                src="<?php echo $srcdata['src'] ?>" 
                 alt="Book Cover" class="book-cover col-span-full m-col-start-1 m-col-end-6">
                 
             <div id="book-intro-text" class="col-span-full m-col-start-7 m-col-end-13">
